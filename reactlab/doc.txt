@@ -1,0 +1,186 @@
+APP 1: Image Carousel 
+A basic image slider built with Swiper. Has next/prev arrows, dots at the bottom for navigation, and it auto-plays in a loop.
+
+What I learned: Swiper saves so much time compared to building a carousel yourself. 
+You just pull in the modules you need — navigation for the arrows, pagination for the dots, autoplay for the timer. 
+The loop prop makes it infinite without extra work. Styles come in separate CSS files so they don't clash with your own.
+
+Why: Super useful for any project needing a photo gallery or product showcase. Saves you from writing tons of custom CSS and JS.
+
+
+
+
+APP 2: Student Management System 
+A complete CRUD app with Supabase auth (login/signup), protected routes, and 
+a student records table where you can add, edit, delete, search, sort, and paginate.
+
+What I learned: Zustand stores keep global state organized — useAuthStore handles login/session, useStudentStore handles all the Supabase queries. 
+Protected routes wrap private pages so random users can't access them. React Router manages all the routing. 
+Toastify gives clean success/error notifications. Search, sort, and pagination all happen on the client side here.
+
+Why: This is basically how real dashboards are structured. Separating auth and data into different stores keeps things clean and maintainable. 
+Supabase handles the backend so you don't need to build a separate server.
+
+
+
+
+
+APP 3: Movies Discovery App 
+Search movies from the TMDB API. The search box is debounced so it doesn't fire requests on every keystroke.
+Scroll down and it loads more movies automatically (infinite scroll). Posters display in a responsive grid.
+
+What I learned: Debouncing with setTimeout waits until you stop typing before hitting the API. 
+IntersectionObserver watches a sentinel element at the bottom of the page — when it comes into view, it triggers the next page load. 
+useRef holds that sentinel element. loadingRef prevents duplicate requests if you scroll fast. 
+CSS grid with auto-fit makes responsive columns without media queries. 
+API key lives in .env so it's not in the code.
+
+Why: Shows how to fetch data efficiently in production apps. 
+Debouncing saves API calls (and money). 
+Infinite scroll feels way better than clicking "next page" buttons. 
+Env variables keep secrets secure.
+
+
+
+Notes app in src folder 
+1. Which files are there in notes app ?
+Ans:-
+The main files inside src/ are:
+App.jsx
+main.jsx
+Home.jsx
+SignIn.jsx
+SignUp.jsx
+Protected.jsx
+Session.jsx
+Notes.jsx
+UseAuthStore.js
+UseNotesStore.jsx
+supabaseClient.js
+index.css
+
+
+2. What is the need of those files .
+Ans:-
+main.jsx — Starts the React app and loads it inside the web page.
+App.jsx — Controls all pages and routes, such as login, signup, home, and notes.
+Home.jsx — Shows the welcome page with the Login button.
+SignIn.jsx — Displays the login form and logs users into their account.
+SignUp.jsx — Displays the account registration form.
+Protected.jsx — Allows only logged-in users to open the Notes page.
+Session.jsx — Checks whether the user was previously logged in.
+Notes.jsx — Displays notes and provides add, edit, delete, and logout features.
+UseAuthStore.js — Uses Zustand to store login information and handle signup, login, and logout.
+UseNotesStore.jsx — Uses Zustand and Supabase to fetch, add, edit, and delete notes.
+supabaseClient.js — Connects the app to the Supabase database and authentication service.
+index.css — Contains the app’s colors, spacing, layout, and other visual styles.
+
+3. describe what is written there in each file ?
+Ans:-
+main.jsx — Starts the React app and loads App.jsx inside the page.
+App.jsx — Defines the website pages and their addresses. It also checks the user session and shows toast messages.
+Home.jsx — Shows the main welcome page and provides a Login button.
+SignIn.jsx — Displays the login form. It takes the email and password and sends them to Supabase.
+SignUp.jsx — Displays the signup form. It checks the entered details and creates a new account.
+Protected.jsx — Stops users who are not logged in from opening the Notes page.
+Session.jsx — Keeps the user logged in and checks their session when the app starts.
+Notes.jsx — Displays the Notes page. It contains forms and buttons for adding, editing, and deleting notes.
+UseAuthStore.js — Stores login details such as the current user and handles signup, login, logout, and session updates.
+UseNotesStore.jsx — Stores notes and handles note operations with Supabase.
+supabaseClient.js — Creates the connection between the React app and Supabase.
+index.css — Contains the design, colors, sizes, and layout classes used in the app.
+
+4. describe flow of the system?
+Ans:-
+1. The app starts from main.jsx.
+2. App.jsx decides which page should be shown.
+3. The Home page appears first.
+4. If the user is not registered, they open the signup page and create an account.
+5. Supabase creates the account, and the user goes to the login page.
+6. The user enters their email and password.
+7. UseAuthStore.js sends the login request to Supabase.
+8. If login succeeds, Protected.jsx allows the user to open the Notes page.
+9. Notes.jsx asks UseNotesStore.jsx to load the user’s saved notes.
+10. Supabase fetches only the notes belonging to the logged-in user.
+11. The user can add, edit, or delete notes.
+12. UseNotesStore.jsx updates Supabase and immediately updates the notes displayed on screen.
+13. When the user logs out, the session ends and the saved notes are cleared from the app’s memory.
+
+
+Project:-
+1. What is the Project ?
+Ans:-SkillSync is a web-based peer-to-peer skill-sharing and learning platform. 
+It is designed as a community application where users can create profiles, list the skills they know, and connect with other people to learn new skills together.
+
+2. What is the use of Project ?
+Ans:-The main use of SkillSync is to help students and learners find the right study partners or mentors without needing expensive courses. It solves the problem of learning alone by connecting people who want to teach, learn, or collaborate on skills in an organized way.
+
+3. Five Functionalities of the Project ?
+Ans:-User Authentication & Profile Setup: Users can sign up, log in, and set up their personal profile by adding their details and skill tags.
+
+Explore Skills & Peers: Users can browse and search through different skills and find other members who have the expertise they want to learn.
+
+Connections Management: Users can send or accept connection requests to build their own learning network on the platform.
+
+Session Scheduling: Connected users can plan and manage their one-on-one or group learning sessions.
+
+Personalized Learning Plan & Dashboard: Users get a central dashboard to track their connections, upcoming sessions, and follow a structured learning plan.
+
+
+
+1. Destructuring
+
+Destructuring is used to extract specific properties from objects and store them in separate variables. 
+In the SkillSync project, it is used to access user details, profile information, application context values, and other required data easily. It makes the code shorter, cleaner, and easier to understand.
+
+Used in: AppContext.jsx, Explore.jsx, Profile.jsx, LearningPlan.jsx, Sessions.jsx.
+
+2. Search
+
+Search functionality is implemented to help users find other students based on their name, college, bio, skill level, and skills. It uses filtering and text-matching techniques to display profiles that match the user's search input.
+
+Used in: Explore.jsx, logic.js.
+
+3. Sort
+
+The sort method is used to arrange data in a specific order. 
+In SkillSync, profiles can be sorted alphabetically by name, according to their ratings, or by matching scores. Sessions are also arranged according to their scheduled dates.
+
+Used in: Explore.jsx, Sessions.jsx, logic.js.
+
+4. Map
+
+The map method is used to iterate over arrays and dynamically display data in the user interface. 
+In SkillSync, it is used to display navigation links, user profiles, teaching skills, learning skills, connections, sessions, reviews, and learning plan milestones.
+
+It also helps transform database records into the format required by the frontend.
+
+Used in: Navbar.jsx, MatchCard.jsx, Connections.jsx, Explore.jsx, Profile.jsx, Sessions.jsx, normalize.js.
+
+5. Reduce
+
+The reduce method is used to process array elements and calculate a single result. 
+In SkillSync, it is mainly used to find the maximum existing ID from database records and generate the next unique ID for new users, skills, connections, sessions, reviews, learning plans, and milestones.
+
+Used in: api.js.
+
+6. Filter
+
+The filter method is used to select specific elements from an array based on given conditions. 
+In SkillSync, it is used to exclude the current user's profile, find matching profiles, separate sent and received connection requests, display upcoming and completed sessions, and remove skills from lists.
+
+Used in: Explore.jsx, Connections.jsx, Dashboard.jsx, Sessions.jsx, ProfileSetup.jsx, logic.js, api.js.
+
+7. Slice
+
+The slice method is used to extract a specific portion of an array without modifying the original array. 
+In SkillSync, it is used to display a limited number of profiles and skills, show skill suggestions, and extract the first two initials of a user's name for their avatar.
+
+Used in: Explore.jsx, Dashboard.jsx, ProfileSetup.jsx, ui.jsx, normalize.js.
+
+8. Spread Operator
+
+The spread operator is used to copy and expand existing arrays and objects. 
+In SkillSync, it is used to update React state without directly modifying existing data, add new skills to lists, copy profile information, combine skill arrays, and remove duplicate values using Set.
+
+Used in: ProfileSetup.jsx, Profile.jsx, Login.jsx, Signup.jsx, Explore.jsx, logic.js, Navbar.jsx, ui.jsx.
